@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lietuvių literatūros testai · Brandos egzaminas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1917;
+  --paper: #f7f3ee;
+  --parchment: #ede7dd;
+  --gold: #b8860b;
+  --gold-light: #dfc67a;
+  --gold-bg: #faf5e8;
+  --navy: #1e293b;
+  --navy-soft: #334155;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --green-border: #86efac;
+  --red: #991b1b;
+  --red-bg: #fee2e2;
+  --red-border: #fca5a5;
+  --amber-bg: #fef9c3;
+  --amber-border: #fde047;
+  --serif: 'Cormorant Garamond', 'Georgia', serif;
+  --sans: 'Fira Sans', 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── Header ─── */
+.hero {
+  background: var(--navy);
+  color: var(--paper);
+  text-align: center;
+  padding: 40px 20px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent,
+    transparent 80px,
+    rgba(184,134,11,0.03) 80px,
+    rgba(184,134,11,0.03) 82px
+  );
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(24px, 5vw, 36px);
+  letter-spacing: 1px;
+  position: relative;
+}
+.hero .sub {
+  font-size: 14px;
+  opacity: 0.6;
+  margin-top: 6px;
+  position: relative;
+}
+.gold-rule {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+}
+
+/* ─── Tabs ─── */
+.tabs {
+  display: flex;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(184,134,11,0.2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs button {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 10px 12px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.tabs button:hover { color: #cbd5e1; }
+.tabs button.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+  background: rgba(184,134,11,0.06);
+}
+.tab-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+
+/* ─── Content ─── */
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Cards ─── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  border: 1px solid #e7e5e4;
+}
+.card h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--navy);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold-light);
+}
+.label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--navy-soft);
+  margin-bottom: 8px;
+  margin-top: 18px;
+}
+.label:first-of-type { margin-top: 0; }
+
+/* ─── Author nav pills ─── */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.pills button {
+  padding: 5px 14px;
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  background: transparent;
+  color: #78350f;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.pills button:hover, .pills button.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* ─── Option buttons ─── */
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1.5px solid #d6d3d1;
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #292524;
+  line-height: 1.45;
+}
+.opt:hover:not(:disabled):not(.locked) { border-color: var(--gold); background: var(--gold-bg); }
+.opt.sel { border-color: var(--navy); background: #e2e8f0; }
+.opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+.opt.locked { cursor: default; opacity: 0.85; }
+
+/* ─── Bio fill text ─── */
+.bio-text {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 2.2;
+  color: #292524;
+  background: var(--paper);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e7e5e4;
+}
+.gap {
+  display: inline-block;
+  border: none;
+  border-bottom: 2px dashed var(--gold);
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--navy);
+  text-align: center;
+  padding: 0 2px;
+  outline: none;
+  transition: 0.2s;
+}
+.gap:focus { border-bottom-color: var(--navy); background: rgba(30,41,59,0.04); }
+.gap.ok { border-bottom-color: var(--green) !important; color: var(--green) !important; background: var(--green-bg); }
+.gap.err {
+  border-bottom-color: var(--red) !important;
+  color: var(--red) !important;
+  background: var(--red-bg);
+  text-decoration: line-through;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  letter-spacing: 0.3px;
+}
+.btn:hover { background: #334155; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+.btn.full { display: block; width: 100%; text-align: center; padding: 14px; font-size: 15px; margin-top: 22px; }
+
+/* ─── Feedback ─── */
+.fb {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.fb.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.fb.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.fb.mid { background: var(--amber-bg); color: #854d0e; border: 1px solid var(--amber-border); }
+.fb.big { text-align: center; font-size: 17px; padding: 16px; margin-top: 22px; }
+
+.explain {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #78350f;
+  background: var(--amber-bg);
+  padding: 9px 13px;
+  border-radius: 6px;
+  border-left: 3px solid var(--gold);
+  line-height: 1.5;
+}
+.corrections {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--navy-soft);
+  line-height: 2;
+}
+.corrections span {
+  display: inline-block;
+  background: var(--amber-bg);
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin: 2px 4px 2px 0;
+}
+.corrections strong { color: var(--green); }
+
+/* ─── Match ─── */
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.match-char {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 170px;
+  color: var(--navy);
+}
+.match-sel {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 12px;
+  border: 1.5px solid #d6d3d1;
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+}
+.match-sel.ok { border-color: var(--green); background: var(--green-bg); }
+.match-sel.err { border-color: var(--red); background: var(--red-bg); }
+.match-ans { font-size: 12px; color: var(--green); font-weight: 600; }
+
+.instr {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--navy-soft);
+  margin-bottom: 16px;
+}
+
+/* ─── Theme cards ─── */
+.theme-q {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--navy);
+  font-style: italic;
+  margin-bottom: 10px;
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+}
+
+/* ─── Footer ─── */
+.foot {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 12px;
+  color: #a8a29e;
+  border-top: 1px solid #e7e5e4;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Lietuvių literatūros testai</h1>
+  <p class="sub">Brandos egzaminas · 12 klasė · 10 autorių</p>
+</div>
+<div class="gold-rule"></div>
+
+<div class="tabs" id="tabs">
+  <button class="active" data-tab="bio"><span class="tab-icon">📜</span>Laikotarpis ir rašyba</button>
+  <button data-tab="analysis"><span class="tab-icon">📖</span>Kūrinių analizė</button>
+  <button data-tab="match"><span class="tab-icon">🎭</span>Veikėjų atpažinimas</button>
+  <button data-tab="themes"><span class="tab-icon">🔗</span>Sąsajos rašiniui</button>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════ TAB 1: BIO ═══════════ -->
+<div class="section active" id="sec-bio">
+  <div class="pills" id="author-pills"></div>
+  <div id="bio-card-area"></div>
+</div>
+
+<!-- ═══════════ TAB 2: ANALYSIS ═══════════ -->
+<div class="section" id="sec-analysis">
+  <div id="analysis-area"></div>
+  <div id="analysis-fb"></div>
+  <button class="btn full" id="analysis-retry" style="display:none">↺ Pabandyti dar kartą</button>
+</div>
+
+<!-- ═══════════ TAB 3: MATCH ═══════════ -->
+<div class="section" id="sec-match">
+  <p class="instr">Priskirk kiekvieną veikėją teisingam kūriniui:</p>
+  <div id="match-area"></div>
+  <div id="match-fb"></div>
+  <button class="btn full" id="match-retry" style="display:none">↺ Pabandyti dar kartą</button>
+</div>
+
+<!-- ═══════════ TAB 4: THEMES ═══════════ -->
+<div class="section" id="sec-themes">
+  <p class="instr">Priskirk kiekvienai temai tinkamiausius autorius (naudinga rašiniui):</p>
+  <div id="themes-area"></div>
+  <div id="themes-fb"></div>
+  <button class="btn full" id="themes-retry" style="display:none">↺ Pabandyti dar kartą</button>
+</div>
+
+</div>
+<div class="foot">Konspektas ir testai · lietuvių kalbos brandos egzaminas · 2026</div>
+
+<script>
+const AUTHORS = [
+  {
+    id:"donelaitis", name:"Kristijonas Donelaitis", short:"Donelaitis",
+    correctPeriod:"XVIII a. vidurys (Apšvieta, pietizmas)",
+    periods:["XVII a. (Barokas)","XVIII a. vidurys (Apšvieta, pietizmas)","XIX a. pradžia (Romantizmas)","XX a. pradžia (Modernizmas)"],
+    bio:`Kristijonas Donelaitis (1714–1780) — Mažosios Lietuvos ev___gelikų liut___ronų kunigas, Prūsijos lie___vių grožinės liter___tūros pradininkas. Gimė Lazdyn___liuose, studij___vo teologiją Karali___čiaus univer___tete, lan___ė lietuvių kalbos seminarą. Apie 37 metus buvo Tolminkiemio par___pijos pastorius, kur past___tė bažnyčią, mokyklą ir past___rių našlių namus. Sukūrė epinę did___ktinę poemą „Metai" (apie 1765–1775 m.), parašytą antikiniu he___zametru, sudarytą iš keturių dalių. Tai – pirm___sis grožinės lietuvių liter___tūros kūrinys.`,
+    answers:["an","e","tuv","a","ė","a","au","site","k","a","a","o","a","g","a","a"]
+  },
+  {
+    id:"gete", name:"J. V. fon Gėtė", short:"Gėtė",
+    correctPeriod:"XVIII a. pab. – XIX a. pr. (Apšvieta / Sturm und Drang)",
+    periods:["XVII a. (Barokas)","XVIII a. pab. – XIX a. pr. (Apšvieta / Sturm und Drang)","XIX a. vidurys (Realizmas)","XX a. pradžia (Modernizmas)"],
+    bio:`Johanas Volfgangas fon Gėtė (1749–1832) — did___sis vokiečių poetas, dram___turgas, proz___ninkas, moksl___ninkas ir vals___ybės veikėjas, univ___rsalus Europos kul___ūros genijus. Studij___vo teisę, išgarsėjo romanu „Jaunojo Vert___rio kanč___os". Ilgai gyveno V___imare, ėjo aukštas valst___bės pareigas, domėj___si gamtos moksl___is. Prie filos___finės trag___dijos „Faustas" dirbo apie šešis deš___mtmečius. Pirm___ji dalis išleista 1808 m., antr___ji — 1832 m.`,
+    answers:["y","a","i","i","t","e","t","a","e","i","e","y","o","a","o","e","i","o","o"]
+  },
+  {
+    id:"mickevicius", name:"Adomas Mickevičius", short:"Mickevičius",
+    correctPeriod:"XIX a. pradžia (Romantizmas)",
+    periods:["XVIII a. vidurys (Apšvieta)","XIX a. pradžia (Romantizmas)","XIX a. pabaiga (Realizmas)","XX a. vidurys (Egzistencializmas)"],
+    bio:`Adomas Mick___vičius (1798–1855) — vienas žym___ausių pas___ulinio rom___ntizmo atstovų. Gimė Naugard___ke (dabartinė Balt___rusija), istor___nės Lietuvos žemėje. Rašė lenk___kalba, bet save siejo su ist___rine Lietuva ir LDK pilit___tine tradicija. Baigė Vilniaus univ___rsitetą, mok___tojavo Kaune. Prikl___usė slaptai filom___tų draugijai. Už veiklą ištremtas į Rusiją, vėliau em___gravo į V___karų Europą. Par___šė poemas „Konradas Val___nrodas", „V___linės" (III d.) ir „Ponas Tadas".`,
+    answers:["e","ia","au","a","u","a","i","ų","o","i","e","y","a","a","i","a","a","e","ė"]
+  },
+  {
+    id:"baranauskas", name:"Antanas Baranauskas", short:"Baranauskas",
+    correctPeriod:"XIX a. vidurys (Romantizmas, atgimimo pradžia)",
+    periods:["XVIII a. vidurys (Apšvieta)","XIX a. vidurys (Romantizmas, atgimimo pradžia)","XIX a. pabaiga (Realizmas)","XX a. pradžia (Modernizmas)"],
+    bio:`Antanas Baran___uskas (1835–1902) — vysk___pas, poetas, kalb___ninkas. Gimė Anykšč___uose, vals___iečių šeimoje. Eil___uoti pask___tino poetė Karolina Pran___auskaitė. Mokėsi Varn___ų kunigų semin___rijoje, kur parašė pagr___ndinius kūrin___us. Vėliau studij___vo Pet___rburgo dvas___nėje akad___mijoje, Miunchene, Romoje. Rom___ntinę poemą „Anykšč___ų šilelį" parašė 1858–1859 m. rytų aukšta___čių (anykšt___nų) tarme, silab___ne eilėd___ra.`,
+    answers:["a","u","i","i","t","i","a","i","i","a","i","i","a","e","i","e","a","i","i","i","i","a"]
+  },
+  {
+    id:"maironis", name:"Jonas Mačiulis-Maironis", short:"Maironis",
+    correctPeriod:"XIX a. pab. – XX a. pr. (Tautinis romantizmas)",
+    periods:["XVIII a. vidurys (Apšvieta)","XIX a. pradžia (Romantizmas)","XIX a. pab. – XX a. pr. (Tautinis romantizmas)","XX a. vidurys (Modernizmas)"],
+    bio:`Jonas Mačiulis, pasir___šinėjęs Maironio slap___vardžiu (1862–1932), — viena rykš___ausių XIX a. pab___igos – XX a. pradžios Lietuvos asmenybių. Jis ne tik did___iausias to meto lietuvių po___tas rom___ntikas, bet ir katali___ų kunigas, prel___tas, t___ologijos daktaras, Kauno kunigų semin___rijos dėst___tojas bei ilgam___tis rekt___rius, Pet___rburgo dvas___nės akad___mijos profes___rius. Pirm___sis eil___raščių rinkin___s „Pav___sario balsai" išleistas 1895 m. — laik___mas tautos atgim___mo manifestu ir modernios___s lietuvių lir___kos pradžia.`,
+    answers:["a","y","ia","a","ž","e","a","k","a","e","a","y","e","o","e","i","e","a","o","e","y","a","i","o","i","i"]
+  },
+  {
+    id:"savickis", name:"Jurgis Savickis", short:"Savickis",
+    correctPeriod:"XX a. I pusė (Modernizmas, impresionizmas)",
+    periods:["XIX a. pabaiga (Realizmas)","XX a. I pusė (Modernizmas, impresionizmas)","XX a. vidurys (Egzodo literatūra)","XX a. II pusė (Postmodernizmas)"],
+    bio:`Jurgis Savickis (1890–1952) — rašytojas ir dipl___matas, brand___s modern___stas, intelekt___aliosios lietuvių nov___lės pradin___nkas. Gimė dvare netoli Ariog___los. Stud___javo dailę Maskvoje ir Krok___voje. Lietuvai pask___lbus neprikl___usomybę, pasirinko diplom___to karjerą — buvo Lietuvos atstov___s Danijoje, Skand___navijos šalyse, Olan___ijoje. Sov___etams okup___vus Lietuvą, aps___gyveno Pietų Pranc___zijoje. Jo nov___lėse „Kova" ir „Vagis" reiškiasi iron___ja, sark___zmas, teatr___liškumas.`,
+    answers:["o","u","i","u","e","i","a","i","u","e","a","a","a","i","d","i","a","i","ū","e","i","a","a"]
+  },
+  {
+    id:"sruoga", name:"Balys Sruoga", short:"Sruoga",
+    correctPeriod:"XX a. vidurys (Katastrofų laikotarpis, memuaristika)",
+    periods:["XIX a. pabaiga (Realizmas)","XX a. pradžia (Simbolizmas)","XX a. vidurys (Katastrofų laikotarpis, memuaristika)","XX a. II pusė (Postmodernizmas)"],
+    bio:`Balys Sruoga (1896–1947) — poetas, proz___ninkas, dram___turgas, liter___tūros ir teatro tyrin___tojas. Jaun___stėje kūrė simbol___stinę poe___iją. Stud___javo Rusijoje ir Vokiet___joje (Miunchene apgynė dakt___ro dis___rtaciją), profes___riavo Kauno univ___rsitete. 1943 m. kov___naciai suėmė jį ir užd___rė Štut___ofo koncen___racijos stov___kloje. „Dievų mišk___" parašė 1945 m., bet knyga sov___etinės cenz___ros buvo sul___ikyta — skaity___ojus pasiekė tik 1957 m.`,
+    answers:["i","a","a","ė","y","i","z","i","i","a","a","o","e","o","a","h","t","y","ą","i","ū","a","t"]
+  },
+  {
+    id:"putinas", name:"V. Mykolaitis-Putinas", short:"Putinas",
+    correctPeriod:"XX a. I pusė (Simbolizmas, modernizmas)",
+    periods:["XIX a. pabaiga (Realizmas)","XX a. I pusė (Simbolizmas, modernizmas)","XX a. vidurys (Egzodo literatūra)","XX a. II pusė (Postmodernizmas)"],
+    bio:`Vincas Mykolaitis-Put___nas (1893–1967) — poetas, proz___ninkas, dram___turgas, liter___tūros moksli___inkas, simbol___stas. Gimė Pilo___iškėse, Mar___jampolės apskrityje. Tėvų val___a stojo į Sein___ų kunigų semin___riją, 1915 m. įšv___ntintas kunigu. Stud___javo Frib___ro universitete (Šveic___rijoje) ir Miunchene. Profes___riavo Kauno Vyt___uto Did___iojo univer___tete. 1933 m. baigė rašyti pirmąjį lietuvių psicholog___nį intelekt___alinį romaną „Altorių š___šėly". 1935 m. ofic___aliai atsisak___kunig___stės ir vedė.`,
+    answers:["i","i","a","a","n","i","t","i","i","ų","a","e","i","ū","a","o","a","ž","i","u","i","e","i","ė","y"]
+  },
+  {
+    id:"skema", name:"Antanas Škėma", short:"Škėma",
+    correctPeriod:"XX a. vidurys (Egzodo literatūra, modernizmas)",
+    periods:["XIX a. pabaiga (Realizmas)","XX a. I pusė (Simbolizmas, tarpukaris)","XX a. vidurys (Egzodo literatūra, modernizmas)","XX a. II pusė (Postmodernizmas)"],
+    bio:`Antanas Šk___ma (1910–1961) — vienas reikšm___ngiausių XX a. lietuvių modern___stų, savo novatoriš___umu sulaužęs nusist___vėjusias normas. Buvo akt___rius ir rež___s___erius. 1944 m. pasit___aukė iš Lietuvos, gyveno DP stov___klose Vokiet___joje, vėliau emig___avo į JAV. Dirbo kel___uvinink___ (lift___ninku). Rom___ną „Balta drob___lė" (1958) parašė „sąmon___s srauto" techn___ka. Pagr___ndinis veikėjas — poetas Antanas Garš___a, dirbantis did___iausiame Niujorko viešb___tyje.`,
+    answers:["ė","i","i","k","o","o","i","i","r","y","i","r","t","u","i","a","u","ė","i","i","v","ž","u"]
+  },
+  {
+    id:"vaizgantas", name:"J. Tumas-Vaižgantas", short:"Vaižgantas",
+    correctPeriod:"XIX a. pab. – XX a. pr. (Atgimimas, realizmas)",
+    periods:["XVIII a. vidurys (Apšvieta)","XIX a. pab. – XX a. pr. (Atgimimas, realizmas)","XX a. vidurys (Katastrofų laikotarpis)","XX a. II pusė (Postmodernizmas)"],
+    bio:`Juozas Tumas-Vaižgantas (1869–1933) — kun___gas, rašytojas, publ___cistas, liter___tūros ist___rikas, vis___omenininkas, akt___vus tautinio atgim___mo veikėjas. Red___gavo laikr___štį „T___vynės sargas". Vėliau buvo Vyt___uto Did___iojo univer___teto profes___rius. Apysakoje „D___dės ir d___dienės" vaizd___ojami trys pagr___ndiniai veikėjai: Myk___las Šiukšta, Sev___rija Pukštaitė ir Rap___las Geišė — jų lik___mai atskleid___ia baudž___avos ir pobaudž___avinę Lietuvos kaimo tikrov___.`,
+    answers:["i","i","a","o","u","y","i","a","a","ė","a","ž","site","o","ė","ė","u","i","o","e","o","i","ž","i","i","ę"]
+  }
+];
+
+const ANALYSIS = [
+  {q: `Kokia yra „Metų" kompozicijos struktūra?`,
+    opts: [`Trys dalys pagal epochas`, `Keturios dalys pagal metų laikus`, `Dvylika giesmių`, `Penkios dalys pagal veikėjus`],
+    c: 1,
+    ex: `„Metai" sudaryti iš keturių dalių: „Pavasario linksmybės", „Vasaros darbai", „Rudenio gėrybės", „Žiemos rūpesčiai".`},
+  {q: `Kokia eilėdaros forma parašyti Donelaičio „Metai"?`,
+    opts: [`Silabinė eilėdara`,`Antikinis hegzametras`,`Sonetas`,`Laisvoji eilė`],
+    c: 1,
+    ex: `Donelaitis rašė antikiniu hegzametru — forma, būdinga graikų ir romėnų epams.`},
+  {q: `Kas yra Pričkus „Metuose"?`,
+    opts: [`Amtsrotas (prievaizdas)`,`Šaltyšius (kaimo seniūnas)`,`Kunigas`,`Dvaro ponas`],
+    c: 1,
+    ex: `Pričkus — šaltyšius, kaimo seniūnas, tarpininkas tarp ponų ir būrų, dorovinis autoritetas.`},
+  {q: `Kuo „Fausto" siužete remiasi Mefistofelio ir Dievo ginčas?`,
+    opts: [`Antikine graikų mitologija`,`Vokiečių liaudies pasaka`,`Biblijos Jobo knyga`,`Dantės „Dieviškąja komedija"`],
+    c: 2,
+    ex: `Prologe danguje Dievas ir Mefistofelis lažinasi dėl Fausto — motyvas iš Biblijos Jobo knygos.`},
+  {q: `Kokia Fausto ir Mefistofelio sutarties sąlyga?`,
+    opts: [`Faustas turi nužudyti nekaltąjį`,`Faustas turi padaryti dešimt blogų darbų`,`Jei Faustas panorės sustabdyti akimirką — velnias laimės jo sielą`,`Faustas turi atsižadėti mokslo`],
+    c: 2,
+    ex: `Kai tik Faustas pasakys „sustok, akimirka, tu tokia graži!", Mefistofelis laimės jo sielą.`},
+  {q: `Kas yra filomatai, su kuriais siejamas Mickevičius?`,
+    opts: [`Profesorių draugija Kaune`,`Slapta patriotinė studentų draugija Vilniaus universitete`,`Emigrantų organizacija Paryžiuje`,`Religinė brolija Naugarduke`],
+    c: 1,
+    ex: `Filomatai — slapta patriotinė studentų draugija Vilniaus universitete.`},
+  {q: `Kas paskatino A. Baranauską parašyti „Anykščių šilelį"?`,
+    opts: [`Vyskupo Valančiaus užsakymas`,`Dėstytojo teiginys, kad lietuvių kalba netinka poezijai`,`Noras aprašyti baudžiavos naikinimą`,`Meilė Karolinai Praniauskaitei`],
+    c: 1,
+    ex: `Dėstytojas lenkas tvirtino, kad lietuvių kalba netinka poezijai — Baranauskas norėjo įrodyti priešingai.`},
+  {q: `Kaip "Anykščių šilelyje" suprantama miško sunaikinimo alegorija?`,
+    opts: [`Pramonės revoliucijos pasekmės`,`Miško kirtimas = Lietuvos tautos ir kalbos slopinimas`,`Baudžiavos panaikinimo blogoji pusė`,`Gamtos stichijų galybė`],
+    c: 1,
+    ex: `Šilelis — tai Lietuva; ta pati jėga, kuri sugraužė mišką, „nulaužia" ir giesmę — tautos engimas.`},
+  {q: `Maironio „Pavasario balsų" likimas — kas jiems būdinga?`,
+    opts: [`Publikuoti vos kartą ir pamiršti`,`Rinkinys nuolat pildytas naujais eilėraščiais, pavadinimas nekeistas`,`Kiekvienas leidimas turėjo kitą pavadinimą`,`Cenzūra juos uždraudė`],
+    c: 1,
+    ex: `„Pavasario balsai" papildomi leisti 1905, 1913, 1920 m. — pavadinimas nekeistas.`
+  },
+  {q: `Kokia pagrindinė Sruogos ironijos funkcija „Dievų miške"?`,
+    opts: [`Pralinksminti skaitytoją`,`Padėti išlaikyti žmogiškumą prieš dehumanizaciją`,`Pajuokti kalinius`,`Parodyti autoriaus abejingumą`],
+    c: 1,
+    ex: `Ironija — ginklas ir skydas prieš dvasinę anemiją, savigarbos išlaikymo priemonė.`
+  },
+  {q: `Koks pagrindinis Liudo Vasario vidinis konfliktas?`,
+    opts: [`Meilė dviem moterims`,`Kunigo pašaukimas prieš poeto kūrybą`,`Tėvynės ir emigracijos pasirinkimas`,`Tikėjimo ir ateizmo kova`],
+    c: 1,
+    ex: `„Kaip kunigas — ne poetas, o kaip poetas — ne kunigas." Kunigo pašaukimo ir kūrėjo laisvės prieštara.`},
+  {q: `Kokia technika parašyta „Balta drobulė"?`,
+    opts: [`Epistolinis romanas (laiškais)`,`Klasikinis realistinis pasakojimas`,`Sąmonės srauto technika`,`Dienoraštinė forma`],
+    c: 2,
+    ex: `„Balta drobulė" parašyta sąmonės srauto technika — nėra chronologijos, pinami asmuo ir prisiminimai.`},
+  {q: `Kas yra „Dėdės ir Dėdienės" Vaižganto apysakoje?`,
+    opts: [`Tėvo ir motinos broliai / seserys`,`Prie brolių ūkio pasilikę dirbti žmonės — tarp tarno ir šeimos nario`,`Dvaro ponai ir ponios`,`Miesto giminaičiai`],
+    c: 1,
+    ex: `„Dėdės" reiškia socialinį santykį: nevedę ar našliai, dirbantys prie brolių ūkio be atlyginimo.`},
+  {q: `Ką Mykoliukas simbolizuoja Vaižganto kūrinyje?`,
+    opts: [`Aktyvų revoliucionierių`,`Gabų, bet valios stokojantį žmogų, palaužtą aplinkybių`,`Turtingą ir ambicingą ūkininką`,`Religingą kunigą`],
+    c: 1,
+    ex: `Mykoliukas — jautrus menininkas (smuikininkas), bet stokoja valios, todėl lieka pastumdėlis.`
+  }
+];
+
+const CHARACTERS = [
+  {ch:`Pričkus`,w:`„Metai" (Donelaitis)`},
+  {ch:`Mefistofelis`,w:`„Faustas" (Gėtė)`},
+  {ch:`Konradas (Gustavas)`,w:`„Vėlinės" (Mickevičius)`},
+  {ch:`Liudas Vasaris`,w:`„Altorių šešėly" (Putinas)`},
+  {ch:`Antanas Garšva`,w:`„Balta drobulė" (Škėma)`},
+  {ch:`Severija Pukštaitė`,w:`„Dėdės ir Dėdienės" (Vaižgantas)`},
+  {ch:`Rapolas Geišė`,w:`„Dėdės ir Dėdienės" (Vaižgantas)`},
+  {ch:`Margarita (Gretchen)`,w:`„Faustas" (Gėtė)`},
+  {ch:`Slunkius`,w:`„Metai" (Donelaitis)`},
+  {ch:`Elena`,w:`„Balta drobulė" (Škėma)`},
+  {ch:`Baronienė Rainakienė`,w:`„Altorių šešėly" (Putinas)`},
+  {ch:`Mykoliukas`,w:`„Dėdės ir Dėdienės" (Vaižgantas)`}
+];
+
+const THEMES = [
+  {t:"Ironija kaip ginklas prieš dehumanizaciją",a:"Sruoga ir Savickis",opts:["Donelaitis ir Baranauskas","Sruoga ir Savickis","Mickevičius ir Maironis","Putinas ir Škėma"]},
+  {t:"Kūrėjo ir aplinkos konfliktas, asmenybės dvilypumas",a:"Mykolaitis-Putinas ir Škėma",opts:["Donelaitis ir Gėtė","Baranauskas ir Maironis","Mykolaitis-Putinas ir Škėma","Vaižgantas ir Savickis"]},
+  {t:"Tėvynės meilė, idealizuota praeitis, tautinis atgimimas",a:"Mickevičius, Baranauskas ir Maironis",opts:["Sruoga, Škėma ir Savickis","Donelaitis, Gėtė ir Putinas","Mickevičius, Baranauskas ir Maironis","Vaižgantas, Savickis ir Sruoga"]},
+  {t:"Žmogaus ir gamtos dvasinis ryšys",a:"Donelaitis, Baranauskas ir Vaižgantas",opts:["Gėtė, Škėma ir Savickis","Donelaitis, Baranauskas ir Vaižgantas","Sruoga, Putinas ir Mickevičius","Maironis, Savickis ir Gėtė"]},
+  {t:"XX a. katastrofos, žmogaus praradimai, dvasinis atsparumas",a:"Sruoga ir Škėma",opts:["Donelaitis ir Baranauskas","Maironis ir Mickevičius","Vaižgantas ir Savickis","Sruoga ir Škėma"]},
+  {t:"Gyvenimo prasmės ieškojimas, nuolatinis nerimstantis siekis",a:"Gėtė (Faustas) ir Putinas (Vasaris)",opts:["Gėtė (Faustas) ir Putinas (Vasaris)","Donelaitis ir Baranauskas","Savickis ir Vaižgantas","Sruoga ir Maironis"]}
+];
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function $(s,p){return(p||document).querySelector(s);}
+function $$(s,p){return[...(p||document).querySelectorAll(s)];}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e;}
+
+$$('.tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $$('.tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    $$('.section').forEach(s=>s.classList.remove('active'));
+    $('#sec-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+let bioIdx = 0;
+
+function renderBioPills(){
+  const box = $('#author-pills');
+  box.innerHTML = '';
+  AUTHORS.forEach((a,i)=>{
+    const b = el('button','',a.short);
+    if(i===bioIdx) b.classList.add('active');
+    b.addEventListener('click',()=>{ bioIdx=i; renderBioPills(); renderBioCard(); });
+    box.appendChild(b);
+  });
+}
+
+function renderBioCard(){
+  const a = AUTHORS[bioIdx];
+  const box = $('#bio-card-area');
+  const parts = a.bio.split(/___/);
+  const gapN = parts.length - 1;
+
+  let html = `<div class="card"><h3>${a.name}</h3>`;
+  html += `<div class="label">1. Pasirink teisingą laikotarpį:</div><div class="opts" id="period-opts">`;
+  a.periods.forEach((p,j)=>{
+    html += `<button class="opt" data-pidx="${j}" data-val="${p}">${p}</button>`;
+  });
+  html += `</div><div id="period-check-area"></div>`;
+
+  html += `<div class="label">2. Užpildyk praleistas raides:</div><div class="bio-text" id="bio-fill">`;
+  parts.forEach((part,i)=>{
+    html += part;
+    if(i < gapN){
+      const w = Math.max(26, a.answers[i].length * 14);
+      html += `<input class="gap" data-gidx="${i}" maxlength="${a.answers[i].length+2}" style="width:${w}px" placeholder="…">`;
+    }
+  });
+  html += `</div><div id="spell-check-area"></div><div id="bio-retry-area"></div></div>`;
+
+  box.innerHTML = html;
+
+  let periodLocked = false;
+  $$('#period-opts .opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(periodLocked) return;
+      periodLocked = true;
+      const ok = btn.dataset.val === a.correctPeriod;
+      $$('#period-opts .opt').forEach(b=>{
+        b.classList.add('locked');
+        if(b.dataset.val === a.correctPeriod) b.classList.add('correct');
+        else if(b === btn && !ok) b.classList.add('wrong');
+      });
+      const fb = el('div','fb '+(ok?'ok':'err'), ok?'✓ Teisingai!':'✗ Teisingas atsakymas: '+a.correctPeriod);
+      $('#period-check-area').appendChild(fb);
+    });
+  });
+
+  let spellLocked = false;
+  const spellBtn = el('button','btn','Tikrinti rašybą');
+  spellBtn.addEventListener('click',()=>{
+    if(spellLocked) return;
+    spellLocked = true;
+    let score = 0;
+    const gaps = $$('#bio-fill .gap');
+    gaps.forEach(g=>{
+      const idx = +g.dataset.gidx;
+      const ok = (g.value||'').trim().toLowerCase() === a.answers[idx].toLowerCase();
+      g.classList.add(ok?'ok':'err');
+      g.disabled = true;
+      if(ok) score++;
+    });
+    const cls = score===gapN?'ok':score>gapN/2?'mid':'err';
+    let fbHtml = `Rašyba: ${score}/${gapN} teisingai`;
+    if(score<gapN){
+      fbHtml += `<div class="corrections" style="margin-top:8px">`;
+      for(let i=0;i<gapN;i++){
+        const v = (gaps[i].value||'').trim().toLowerCase();
+        if(v !== a.answers[i].toLowerCase()){
+          fbHtml += `<span>Vieta ${i+1}: <strong>${a.answers[i]}</strong></span> `;
+        }
+      }
+      fbHtml += `</div>`;
+    }
+    const fb = el('div','fb '+cls);
+    fb.innerHTML = fbHtml;
+    $('#spell-check-area').innerHTML = '';
+    $('#spell-check-area').appendChild(fb);
+    spellBtn.remove();
+  });
+  $('#spell-check-area').appendChild(spellBtn);
+
+  const retryBtn = el('button','btn full','↺ Pradėti iš naujo');
+  retryBtn.style.marginTop = '12px';
+  retryBtn.addEventListener('click',()=>{ renderBioCard(); });
+  $('#bio-retry-area').appendChild(retryBtn);
+}
+
+renderBioPills();
+renderBioCard();
+
+// ── Analysis ──
+let analysisAnswers = {};
+
+function buildAnalysis(){
+  analysisAnswers = {};
+  const aArea = $('#analysis-area');
+  aArea.innerHTML = '';
+  $('#analysis-fb').innerHTML = '';
+  $('#analysis-retry').style.display = 'none';
+  ANALYSIS.forEach((q,i)=>{
+    const card = el('div','card');
+    let h = `<div style="font-weight:600;font-size:14.5px;margin-bottom:10px;color:var(--navy)">${i+1}. ${q.q}</div><div class="opts" data-qi="${i}">`;
+    q.opts.forEach((o,j)=>{ h += `<button class="opt" data-qi="${i}" data-oi="${j}">${o}</button>`; });
+    h += `</div><div class="expl-area" data-qi="${i}"></div>`;
+    card.innerHTML = h;
+    aArea.appendChild(card);
+  });
+}
+buildAnalysis();
+
+$('#analysis-area').addEventListener('click',e=>{
+  const btn = e.target.closest('.opt[data-qi]');
+  if(!btn || btn.classList.contains('locked')) return;
+  const qi = +btn.dataset.qi;
+  if(analysisAnswers.hasOwnProperty(qi)) return;
+  const q = ANALYSIS[qi];
+  const chosen = +btn.dataset.oi;
+  analysisAnswers[qi] = chosen;
+  const ok = chosen === q.c;
+  $$(`[data-qi="${qi}"].opt`, $('#analysis-area')).forEach(b=>{
+    b.classList.add('locked');
+    if(+b.dataset.oi === q.c) b.classList.add('correct');
+    else if(b === btn && !ok) b.classList.add('wrong');
+  });
+  if(!ok) $(`.expl-area[data-qi="${qi}"]`).innerHTML = `<div class="explain">💡 ${q.ex}</div>`;
+  if(Object.keys(analysisAnswers).length === ANALYSIS.length){
+    const score = Object.keys(analysisAnswers).filter(k=>analysisAnswers[k]===ANALYSIS[+k].c).length;
+    const n = ANALYSIS.length;
+    $('#analysis-fb').innerHTML = `<div class="fb big ${score===n?'ok':score>n/2?'mid':'err'}">Rezultatas: ${score}/${n}</div>`;
+    $('#analysis-retry').style.display = 'block';
+  }
+});
+$('#analysis-retry').addEventListener('click',()=>{ buildAnalysis(); });
+
+// ── Match ──
+let shuffledChars, allWorks;
+
+function buildMatch(){ 
+  shuffledChars = shuffle(CHARACTERS);
+  allWorks = shuffle([...new Set(CHARACTERS.map(c => c.w))]);
+
+  const mArea = $('#match-area');
+  mArea.innerHTML = '';
+  $('#match-fb').innerHTML = '';
+  $('#match-retry').style.display = 'none';
+
+  shuffledChars.forEach((c, i) => {
+    const row = el('div', 'match-row');
+
+    const charSpan = el('span', 'match-char', c.ch);
+
+    const sel = document.createElement('select');
+    sel.className = 'match-sel';
+    sel.dataset.mi = i;
+
+    const emptyOpt = document.createElement('option');
+    emptyOpt.value = '';
+    emptyOpt.textContent = '— pasirink kūrinį —';
+    sel.appendChild(emptyOpt);
+
+    allWorks.forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w;
+      opt.textContent = w;
+      sel.appendChild(opt);
+    });
+
+    const ansArea = el('span', 'match-ans-area');
+    ansArea.dataset.mi = i;
+
+    row.appendChild(charSpan);
+    row.appendChild(sel);
+    row.appendChild(ansArea);
+    mArea.appendChild(row);
+  });
+}
+buildMatch();
+
+$('#match-area').addEventListener('change',e=>{
+  const sel = e.target.closest('select[data-mi]');
+  if(!sel || sel.disabled) return;
+  const mi = +sel.dataset.mi;
+  const ok = sel.value === shuffledChars[mi].w;
+  sel.classList.add(ok?'ok':'err');
+  sel.disabled = true;
+  if(!ok) $(`[data-mi="${mi}"].match-ans-area`).innerHTML = `<span class="match-ans">→ ${shuffledChars[mi].w}</span>`;
+  const allSels = $$('select[data-mi]', $('#match-area'));
+  if(allSels.every(s=>s.disabled)){
+    const score = allSels.filter(s=>s.classList.contains('ok')).length;
+    const n = shuffledChars.length;
+    $('#match-fb').innerHTML = `<div class="fb big ${score===n?'ok':score>n/2?'mid':'err'}">${score}/${n} teisingai</div>`;
+    $('#match-retry').style.display = 'block';
+  }
+});
+$('#match-retry').addEventListener('click',()=>{ buildMatch(); });
+
+// ── Themes ──
+let themeAnswers = {};
+
+function buildThemes(){
+  themeAnswers = {};
+  const tArea = $('#themes-area');
+  tArea.innerHTML = '';
+  $('#themes-fb').innerHTML = '';
+  $('#themes-retry').style.display = 'none';
+  THEMES.forEach((t,i)=>{
+    const card = el('div','card');
+    let h = `<div class="theme-q">„${t.t}"</div><div class="opts" data-ti="${i}">`;
+    t.opts.forEach((o,j)=>{ h += `<button class="opt" data-ti="${i}" data-oi="${j}" data-val="${o}">${o}</button>`; });
+    h += `</div>`;
+    card.innerHTML = h;
+    tArea.appendChild(card);
+  });
+}
+buildThemes();
+
+$('#themes-area').addEventListener('click',e=>{
+  const btn = e.target.closest('.opt[data-ti]');
+  if(!btn || btn.classList.contains('locked')) return;
+  const ti = +btn.dataset.ti;
+  if(themeAnswers.hasOwnProperty(ti)) return;
+  const t = THEMES[ti];
+  const chosen = btn.dataset.val;
+  themeAnswers[ti] = chosen;
+  const ok = chosen === t.a;
+  $$(`[data-ti="${ti}"].opt`, $('#themes-area')).forEach(b=>{
+    b.classList.add('locked');
+    if(b.dataset.val === t.a) b.classList.add('correct');
+    else if(b === btn && !ok) b.classList.add('wrong');
+  });
+  if(Object.keys(themeAnswers).length === THEMES.length){
+    const score = Object.keys(themeAnswers).filter(k=>themeAnswers[k]===THEMES[+k].a).length;
+    const n = THEMES.length;
+    $('#themes-fb').innerHTML = `<div class="fb big ${score===n?'ok':score>n/2?'mid':'err'}">${score}/${n} teisingai</div>`;
+    $('#themes-retry').style.display = 'block';
+  }
+});
+$('#themes-retry').addEventListener('click',()=>{ buildThemes(); });
+</script>
+</body>
+</html>
